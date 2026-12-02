@@ -2,7 +2,10 @@
 
 Bienvenue sur mon portfolio ! Ce projet est une application web développée en **React.js** pour présenter mes compétences, mes projets et mon parcours professionnel.
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React Logo" width="50" height="50" /> <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg" alt="Tailwind CSS Logo" width="50" height="50" />
+<p align="center">
+  <a href="https://ayoubzokri.netlify.app/"><img src="public/images/preview.jpg" alt="3D 简历首屏：滚动驱动的人物模型 + 前景 About 文案" width="800"></a>
+</p>
+
 
 ## 🚀 Fonctionnalités
 
