@@ -3,7 +3,7 @@
 Bienvenue sur mon portfolio ! Ce projet est une application web développée en **React.js** pour présenter mes compétences, mes projets et mon parcours professionnel.
 
 <p align="center">
-  <a href="https://ayoubzokri.netlify.app/"><img src="public/images/preview.jpg" alt="3D 简历首屏：滚动驱动的人物模型 + 前景 About 文案" width="800"></a>
+  <a href="https://ayoubzokri.netlify.app/"><img src="public/images/preview.png" alt="3D 简历首屏：滚动驱动的人物模型 + 前景 About 文案" width="800"></a>
 </p>
 
 
