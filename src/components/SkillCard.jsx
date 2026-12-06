@@ -7,24 +7,23 @@ const SkillCard=({
     imgSrc,
     label,
     desc,
-    classes
+    classes = ''
 })=>{
     return(
-        <div className={'flex items-center gap-3 ring-2 ring-insert ring-zinc-50/10 rounded-2xl p-3 hover:bg-zinc-800 transition-colors group'+classes}>
-            <figure className="bg-zinc-700/50 rounded-lg overflow-hidden w-12 h-12 p-2 group-hover:bg-zinc-900 
-            transition-colors">
+        <div className={'skill-card group ' + classes}>
+            <figure className="bg-white/5 rounded-lg overflow-hidden w-12 h-12 p-2 group-hover:bg-white/10 transition-colors">
                 <img src={imgSrc} alt={label} width={32} height={32} />
             </figure>
             <div>
                 <h3>{label}</h3>
-                <p className="text-zinc-400 text-sm">
+                <p className="text-ink-300 text-sm">
                     {desc}
                 </p>
             </div>
         </div>
     )
 }
-SkillCard.PropTypes={
+SkillCard.propTypes={
     imgSrc:PropTypes.string.isRequired,
     label:PropTypes.string.isRequired,
     desc:PropTypes.string.isRequired,

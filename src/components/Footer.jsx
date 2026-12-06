@@ -50,12 +50,12 @@ const sitemap = [
   ];
 const Footer=()=>{
     return (
-        <footer className="section">
+        <footer className="section site-footer">
             <div className="container">
                 <div className="lg:grid lg:grid-cols-2">
                     <div className="mb-10">
                         <h2 className="headline-1 mb-8 lg:max-w-[12ch]">
-                        Travaillons ensemble dès aujourd'hui !
+                        Travaillons ensemble dès aujourd&apos;hui !
                         </h2>
                         <ButtonPrimary
                         href="mailto:ayoubzokrii@gmail.com"
@@ -97,7 +97,7 @@ const Footer=()=>{
                     <a href="">
                         <img src="/images/file (1).svg" alt="Logo" width={80} height={80} />
                     </a>
-                    <p className=" text-zinc-5 text-sm">
+                    <p className="text-ink-300 text-sm">
                         &copy;2025 <span className="text-zinc-200">Ayoub zokri</span>
                     </p>
                 </div>

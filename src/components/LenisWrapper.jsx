@@ -1,26 +1,25 @@
 import { ReactLenis } from 'lenis/react';
-import { useEffect } from 'react';
+import PropTypes from 'prop-types';
+import { prefersReducedMotion } from '../three/device';
 
+/**
+ * Smooth scrolling for the whole document (root mode: the window keeps its real scroll
+ * position, so sticky sections, anchors and keyboard scrolling keep working).
+ * The previous `body { overflow: hidden }` override was removed: it blocked keyboard /
+ * scrollbar / native touch scrolling and is not needed by Lenis.
+ */
 const LenisWrapper = ({ children }) => {
-  useEffect(() => {
-    // Désactiver le défilement natif
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = 'auto';
-    };
-  }, []);
-
+  const reduced = prefersReducedMotion();
   return (
     <ReactLenis
       root
       options={{
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: reduced ? 1 : 0.1,
+        smoothWheel: !reduced,
+        syncTouch: false,
         orientation: 'vertical',
         gestureOrientation: 'vertical',
-        smoothWheel: true,
         wheelMultiplier: 1,
-        smoothTouch: false,
         touchMultiplier: 2,
         infinite: false,
       }}
@@ -30,4 +29,8 @@ const LenisWrapper = ({ children }) => {
   );
 };
 
-export default LenisWrapper; 
+LenisWrapper.propTypes = {
+  children: PropTypes.node,
+};
+
+export default LenisWrapper;

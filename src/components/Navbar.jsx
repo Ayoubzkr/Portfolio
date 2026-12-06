@@ -2,16 +2,19 @@ import { useRef, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { HashLink } from 'react-router-hash-link';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useLenis } from 'lenis/react';
 
 const Navbar = ({ navOpen }) => {
   const [activeId, setActiveId] = useState('home');
   const activeBox = useRef();
   const location = useLocation();
   const navigate = useNavigate();
+  const lenis = useLenis();
 
   const sections = [
     { id: "home", offset: 0 },
     { id: "about" },
+    { id: "parcours" },
     { id: "competences" },
     { id: "work" },
     { id: "contact" },
@@ -74,7 +77,8 @@ const Navbar = ({ navOpen }) => {
     setTimeout(() => {
       const element = document.getElementById(hash);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        if (lenis) lenis.scrollTo(element);
+        else element.scrollIntoView({ behavior: 'smooth' });
       }
       updateActiveBox(event.currentTarget);
     }, 100);
@@ -83,6 +87,7 @@ const Navbar = ({ navOpen }) => {
   const navItems = [
     { label: "Accueil", link: "/#home" },
     { label: "À propos", link: "/#about" },
+    { label: "Parcours", link: "/#parcours" },
     { label: "Compétences", link: "/#competences" },
     { label: "Projets", link: "/#work" },
     { label: "Contact", link: "/#contact", className: "md:hidden" },

@@ -35,4 +35,9 @@ export default [
       ],
     },
   },
+  {
+    // React Three Fiber JSX uses three.js property names (position, args, castShadow…)
+    files: ['src/three/**/*.{js,jsx}'],
+    rules: { 'react/no-unknown-property': 'off' },
+  },
 ]

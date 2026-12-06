@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Personal source assets - never commit or publish
+/me.glb
+/DSC08317.jpg

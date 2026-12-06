@@ -7,6 +7,7 @@
  * Node Modules
  */
 import PropTypes from "prop-types";
+import { useLenis } from "lenis/react";
 /**
  * 
  * Primary Button
@@ -50,7 +51,7 @@ const ButtonPrimary = ({
 
 }
 
-ButtonPrimary.PropTypes = {
+ButtonPrimary.propTypes = {
   label: PropTypes.string.isRequired,
   href: PropTypes.string,
   target: PropTypes.string,
@@ -70,14 +71,13 @@ const ButtonOutline = ({
   classes
 }) => {
   // Fonction pour faire défiler la page jusqu'à la section 'about'
+  const lenis = useLenis();
   const handleScrollToAbout = (e) => {
     e.preventDefault(); // Prévenir le comportement par défaut du lien
     const aboutSection = document.getElementById('about');
     if (aboutSection) {
-      aboutSection.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
+      if (lenis) lenis.scrollTo(aboutSection);
+      else aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -113,7 +113,7 @@ const ButtonOutline = ({
   }
 }
 
-ButtonOutline.PropTypes = {
+ButtonOutline.propTypes = {
   label: PropTypes.string.isRequired,
   href: PropTypes.string,
   target: PropTypes.string,
