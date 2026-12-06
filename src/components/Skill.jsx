@@ -2,8 +2,9 @@
  * @copyright 2024 ayoubzokri
  * @license Apache-2.0
  */
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import SkillCard from "./SkillCard";
+import StickerBadges from "./StickerBadges";
 
 const skillItem = [
    
@@ -22,7 +23,6 @@ const skillItem = [
         label: 'JavaScript',
         desc: 'Dynamique web'
     },
-    ,
     {
         imgSrc: '/images/bootstrap.svg',
         label: 'Bootstrap',
@@ -73,7 +73,6 @@ const skillItem = [
         label: 'Python',
         desc: 'Polyvalent'
     },
-    ,
     {
         imgSrc: '/images/mysql.svg',
         label: 'Mysql',
@@ -82,50 +81,44 @@ const skillItem = [
 ];
 
 const Skill = () => {
+    const reduce = useReducedMotion();
     return (
-        <motion.section
-            className="section"
-            id="competences"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            viewport={{ once: true }}
-        >
+        <section className="section section--story" id="competences" data-shot="skills" data-shot-anchor="0.6">
             <div className="container">
-                <motion.h2
-                    className="headline-2"
-                    initial={{ opacity: 0, y: 20 }}
+                <motion.div
+                    className="glass-panel p-6 md:p-10 lg:max-w-[58%]"
+                    initial={reduce ? false : { opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                    viewport={{ once: true }}
+                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                    viewport={{ once: true, amount: 0.15 }}
                 >
-                    Technologies clés que j'utilise
-                </motion.h2>
-                <motion.p
-                    className="text-zinc-400 mt-3 mb-8 max-w-[50ch]"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.4 }}
-                    viewport={{ once: true }}
-                >
-                    Découvrez les outils et technologies puissants que j'utilise pour créer des sites web et des applications exceptionnels et performants.
-                </motion.p>
+                    <div className="section-head mb-3">
+                        <p className="eyebrow">Compétences</p>
+                        <StickerBadges shot="skills" />
+                    </div>
+                    <h2 className="headline-2 font-display">
+                        Technologies clés que j&apos;utilise
+                    </h2>
+                    <p className="text-ink-300 mt-3 mb-8 max-w-[50ch]">
+                        Découvrez les outils et technologies puissants que j&apos;utilise pour créer des sites web et des applications exceptionnels et performants.
+                    </p>
 
-                <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                    {skillItem.map(({ imgSrc, label, desc }, key) => (
-                        <motion.div
-                            key={key}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: key * 0.1 }}
-                            viewport={{ once: true }}
-                        >
-                            <SkillCard imgSrc={imgSrc} label={label} desc={desc} />
-                        </motion.div>
-                    ))}
-                </div>
+                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        {skillItem.map(({ imgSrc, label, desc }, key) => (
+                            <motion.div
+                                key={key}
+                                initial={reduce ? false : { opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: (key % 6) * 0.06 }}
+                                viewport={{ once: true }}
+                            >
+                                <SkillCard imgSrc={imgSrc} label={label} desc={desc} />
+                            </motion.div>
+                        ))}
+                    </div>
+                </motion.div>
             </div>
-        </motion.section>
+        </section>
     );
 };
 
